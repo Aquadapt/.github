@@ -12,13 +12,12 @@ il ne les contredit pas.
 
 | Rôle | Dépôt | Règle |
 |---|---|---|
-| Science des données (un dépôt par module métier) | `risk-exposure-mapping` | produit des données ; pas d'application web |
+| Modules d'IA et de science des données (un dépôt par module) | `risk-exposure-mapping` (module « Comprendre le risque ») | produit des données ; pas d'application web |
 | API | `back-end` | point d'accès des fronts aux données |
 | Interface (application Angular) | `front-end` | lit l'API ; ne recalcule rien |
 | Interface (plateforme et site sur Replit) | `aquadapt-web` | lit l'API ; ne recalcule rien |
 | Documentation publique | `docs-website` | |
 | Gabarits de rapports | `report_template`, `typst` | |
-| Prototypes clos | `ai-pipeline` (archivé) | lecture seule |
 | Conventions et profil de l'organisation | `.github` (ce dépôt) | |
 
 - **Deux fronts coexistent** pour le moment : `front-end` (Angular) et `aquadapt-web` (Replit, qui
@@ -30,6 +29,13 @@ il ne les contredit pas.
 - Une démo ou un prototype vit dans le dépôt qui produit ses données (`reports/demo/` pour un dépôt de
   science des données) ; sa version produit est une page d'un front.
 - Un dépôt que plus personne ne fait évoluer est **archivé** (Settings → Archive), pas supprimé.
+
+**Modules d'IA** : chaque pipeline d'IA est un module, avec son propre dépôt, nommé d'après ce
+qu'il produit (`risk-exposure-mapping`, et par exemple plus tard `adaptation-measures`). Tous les
+modules suivent la même structure (*Cookiecutter Data Science* : `data/`, `src/`, `notebooks/`,
+`references/`, `reports/`, `tests/`), publient leurs sorties selon un contrat de données, et ne
+dépendent pas les uns des autres par des chemins de fichiers. Du code commun à plusieurs modules
+ira dans un dépôt partagé le jour où il existera, pas avant.
 
 **Nommage des dépôts** : anglais, minuscules, mots séparés par des tirets (`risk-exposure-mapping`),
 nom du rôle et pas de la technologie ni de la personne.
