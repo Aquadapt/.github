@@ -96,7 +96,18 @@ quels.
 ### Versions
 
 - Une publication utilisée par un autre dépôt (jeu de données pour le back-end, version de l'API)
-  porte une étiquette `vANNÉE.MOIS.JOUR` (`v2026.12.17`) et une release GitHub qui dit ce qui change.
+  porte une étiquette de **version sémantique** [SemVer](https://semver.org/lang/fr/) `vMAJEURE.MINEURE.CORRECTIF`
+  (`v1.4.2`) et une release GitHub qui dit ce qui change.
+  - **majeure** : changement incompatible du contrat de données ou de l'API (clé renommée ou retirée, sens ou unité
+    d'un champ changé) : les dépôts qui lisent la publication doivent s'adapter ;
+  - **mineure** : ajout compatible (nouvelle clé, nouvelle sortie, nouvelles données) ;
+  - **correctif** : correction sans changement de format (erreur de données ou de règle corrigée).
+- Tant que le contrat n'est pas stabilisé (premiers consommateurs, démos), on reste en `v0.y.z` : une mineure peut
+  alors casser le contrat, la release le dit en tête. On passe en `v1.0.0` quand un dépôt de production (back-end,
+  front) lit la publication.
+- La release donne aussi l'**état des sources** quand il compte (par exemple « décret-liste consolidé au 17/12/2026,
+  cahier Fonds vert 2026 ») : la date n'est pas dans le numéro de version, elle est dans les notes.
+- Un dépôt qui en lit un autre suit une étiquette précise (jamais une branche), écrite à un seul endroit de son code.
 
 ### Nommage des fichiers
 
