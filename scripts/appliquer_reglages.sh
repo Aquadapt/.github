@@ -29,7 +29,9 @@ for a in "$@"; do
 done
 
 if [ ${#DEPOTS[@]} -eq 0 ]; then
-  mapfile -t TOUS < <(gh api "orgs/$ORG/repos?per_page=100" --jq '.[] | select(.archived | not) | .name')
+  LISTE=$(gh api "orgs/$ORG/repos?per_page=100" --jq '.[] | select(.archived | not) | .name') \
+    || { echo "Impossible de lister les dépôts de $ORG (droits ou connexion gh ?)." >&2; exit 1; }
+  mapfile -t TOUS <<< "$LISTE"
   for d in "${TOUS[@]}"; do
     [[ " ${EXCLUS[*]} " == *" $d "* ]] && { echo "ignoré : $d (exclu)"; continue; }
     DEPOTS+=("$d")
